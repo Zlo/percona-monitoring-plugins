@@ -81,7 +81,7 @@ for file in release/code/cacti/definitions/*.def; do
       exit 1
    fi
    SCRIPT=$(awk '/Autobuild/{ print $NF; exit }' "$file");
-   FILE="release/code/cacti/templates/cacti_host_template_percona_${NAME}_server_ht_0.8.6i-sver${VERSION}.xml"
+   FILE="release/code/cacti/templates/cacti_host_template_percona_${NAME}_server_ht_1.2.3-sver${VERSION}.xml"
    perl cacti/bin/pmp-cacti-template --script release/code/cacti/scripts/$SCRIPT "$file" > "${FILE}"
    MD5=$(_md5 "${FILE}")
    sed -i "s/CUSTOMIZED_XML_TEMPLATE/${MD5}/" "${FILE}"

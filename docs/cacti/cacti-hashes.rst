@@ -25,6 +25,14 @@ following::
 If you need to add support for a newer version, look for ``%hash_version_codes``
 in ``pmp-cacti-template``.
 
+By default the templates are generated for Cacti 1.2.3 (code ``0102``) and
+import into Cacti 1.2.3 and later. Cacti 1.2 imports a template with an older
+code as a "legacy" template and then sets the minimum and maximum of every
+DERIVE data source whose minimum or maximum is ``0`` to ``U``. The templates
+give every data source a minimum of 0, so after such an import a counter reset
+(reboot, MySQL restart) is stored as a huge negative rate. Use
+``--cactiver 0.8.6j`` (or older) only for an older Cacti.
+
 The hashes in the template definition ``.def`` files should be globally unique.
 It's difficult to generate them manually, so there is a
 ``pmp-cacti-make-hashes`` helper tool to make this easier.  You can read more
